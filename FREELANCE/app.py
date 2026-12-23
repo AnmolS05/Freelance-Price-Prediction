@@ -1,5 +1,5 @@
 from flask import Flask, request, jsonify
-from flask_cors import CORS  # 👈 ADD THIS
+from flask_cors import CORS
 import pickle
 from scipy.sparse import hstack
 
@@ -8,7 +8,7 @@ model = pickle.load(open("model.pkl", "rb"))
 vectorizer = pickle.load(open("vectorizer.pkl", "rb"))
 
 app = Flask(__name__)
-CORS(app)  # 👈 ADD THIS TOO to fix your browser CORS error
+CORS(app)
 
 @app.route("/")
 def home():

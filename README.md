@@ -1,68 +1,17 @@
- Freelance Price Prediction & Bidding Platform
+# Freelance price prediction
 
-An AI-powered web application that predicts project pricing based on required skills and timeline, while also enabling real-time freelance bidding — built with a glowing UI and a smart brain 💸✨
+## Architecture
 
----
+From FREELANCE run python app.py with Flask, Flask-Cors, SciPy and the training version of scikit-learn installed. Open index.html and submit skills and a timeline. The local API combines the skill vector with days multiplied by -100 and rounds the predicted price. The included training example uses synthetic data.
 
-## Features
-
-- ✅ **Price Prediction** using machine learning  
-- ✅ **Dynamic Bidding System** for freelancers  
-- ✅ **Project Posting** with skill + timeline inputs  
-- ✅ **Responsive UI** with glowing 3-card layout  
-- ✅ Built with `HTML`, `CSS`, `JavaScript`, `Flask`, and `Scikit-Learn`
-
----
-
-##  Screenshots
-
-![image](https://github.com/user-attachments/assets/3e53e5d8-3a83-4054-b5a2-e61470361757)
-
-
----
-
-## 🧠 Tech Stack
-
-| Frontend | Backend | ML Model | Hosting |
-|----------|---------|-----------|---------|
-| HTML, CSS, JS | Flask (Python) | LinearRegression (sklearn) | Netlify + Render (Coming Soon) |
-
----
-
-## 📦 How to Run Locally
-
-1. Clone this repo:
-```bash
-git clone https://github.com/AnmolS05/freelance-platform
+```mermaid
+flowchart TD
+    n0["Browser"] --> n1["Flask predict endpoint"] --> n2["Skill vector"] --> n3["Combined features"] --> n4["Model"] --> n5["Rounded estimate"]
+    n6["Timeline in days"] --> n3["Combined features"]
 ```
-pip install flask flask-cors scikit-learn pandas scipy
-python app.py
-cd into folder with index.html
-python -m http.server 8080
-Visit: http://127.0.0.1:8080
 
----
-## 👤 Author
+### Run tests
 
-- **Name:** Anmol S Poojary  
-- **Email:** anmolspoojary@gmail.com  
-- **GitHub:** [AnmolS05](https://github.com/AnmolS05)  
-- **LinkedIn:** [anmol-s-poojary](https://www.linkedin.com/in/anmol-s-poojary/)
-
----
- Project Status
-✅ MVP completed
-🚧 Advanced features (auth, DB, job history) in progress
-🌐 Hosting on Render + Netlify coming soon
-
----
-Future Ideas
-User authentication (client vs freelancer)
-
-Bid analytics + charts
-
-Save jobs + bids in MongoDB
-
-Admin panel for project moderation
-
-
+```sh
+cd FREELANCE && python -m unittest test_predict.py
+```
